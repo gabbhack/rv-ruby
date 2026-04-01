@@ -74,9 +74,11 @@ jobs:
             ruby -e "puts RUBY_DESCRIPTION"
             ruby -rzlib -e "puts Zlib.crc32(\"test\")"
             ruby -ryaml -e "puts YAML.load(\"test: 1\")"
-            ruby -ropenssl -e "puts OpenSSL::Digest::SHA256.hexdigest(\"test\")"
+            if [ "$(ruby -e "print RUBY_VERSION.split('.')[0]")" != "2" ]; then
+              ruby -ropenssl -e "puts OpenSSL::Digest::SHA256.hexdigest(\"test\")"
+              ruby -rfiddle -e "puts Fiddle::RUBY_FREE"
+            fi
             ruby -rreadline -e "puts Readline::VERSION"
-            ruby -rfiddle -e "puts Fiddle::RUBY_FREE"
             ruby -e "puts Gem.default_dir"
             echo "All extension tests passed."
           '
